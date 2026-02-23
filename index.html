@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Wiki Search</title>
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        background: #f4f4f4;
+      }
+
+      input {
+        padding: 10px;
+        width: 250px;
+        font-size: 16px;
+      }
+
+      button {
+        padding: 10px 15px;
+        cursor: pointer;
+      }
+
+      .result {
+        background: white;
+        margin: 15px auto;
+        padding: 15px;
+        width: 60%;
+        border-radius: 10px;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Wikipedia Search</h1>
+
+    <input type="text" id="searchInput" placeholder="Type something..." />
+    <button onclick="searchWiki()">Search</button>
+
+    <div id="results"></div>
+
+    <script>
+      async function searchWiki() {
+        const query = document.getElementById("searchInput").value;
+        const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${query}&format=json&origin=*`;
+        const res = await fetch(url);
+        const data = await res.json();
+        console.log(url);
+        console.log(data);
+        const resultsDIV = document.getElementById("results");
+        resultsDIV.innerHTML = "";
+        data.query.search.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "result";
+
+          div.innerHTML = `result`;
+
+          div.innerHTML = `<h3>${item.title}</h3>
+<p>${item.snippet}..</p>`;
+
+          resultsDIV.appendChild(div);
+        });
+      }
+    </script>
+  </body>
+</html>
